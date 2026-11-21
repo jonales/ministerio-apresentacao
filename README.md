@@ -6,7 +6,7 @@ Sistema da **Assembleia de Deus Missão de Águas Lindas de Goiás (ADEALGO)**, 
 - **Painel administrativo**: secretaria da igreja, com cadastro de membros, documentos, carteirinhas, relatórios e o conteúdo do site.
 - **Portal do membro**: cada membro consulta os próprios dados, carteirinhas e documentos.
 
-> As telas abaixo foram capturadas em 01/11/2026, num banco só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
+> As telas abaixo foram capturadas em 21/11/2026, num banco só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
 
 ## Sumário
 
@@ -14,6 +14,7 @@ Sistema da **Assembleia de Deus Missão de Águas Lindas de Goiás (ADEALGO)**, 
 - [Painel administrativo](#painel-administrativo)
   - [Membros](#membros)
   - [Pastores, congregações e agenda](#pastores-congregações-e-agenda)
+  - [EBD, Departamentos, Cantina e Missão](#ebd-departamentos-cantina-e-missão)
   - [Conteúdo do site](#conteúdo-do-site)
   - [Documentos, carteirinhas e relatórios](#documentos-carteirinhas-e-relatórios)
   - [Administração e auditoria](#administração-e-auditoria)
@@ -119,6 +120,7 @@ O início do painel reúne:
 
 - **Programação da semana** publicada da congregação, com a escala de consagração e as fotos das pessoas (também no portal do membro).
 - **Avisos:** os avisos da congregação de quem vê (e os de todas), cadastrados em **Igreja e Agenda › Avisos do painel**, e os avisos e destaques que estão no site. Os membros recebem o mesmo quadro no início do portal.
+- **Missão — Doações do mês:** resumo voluntário e coletivo do mês atual (itens já arrecadados e sugestões do que ainda está precisando para as cestas básicas, sem expor nomes de doadores ou beneficiários), visível também no portal do membro.
 - **Aniversariantes do mês**, separados por congregação, com o do dia marcado "Hoje" (para quem vê Membros; pastor e secretário veem só as próprias congregações).
 - **Atalhos rápidos** e o card **Contribua com o Ministério**, com a chave PIX (botão de copiar) e os dados bancários. O mesmo card aparece no início do portal do membro; o rodapé do site traz também o QR Code.
 
@@ -250,7 +252,7 @@ Cadastro vinculado a um membro, escolhido por nome ou CPF: nome, WhatsApp e cong
 
 #### Congregações e eventos
 
-Congregações com endereço, coordenadas para o mapa e a **cor no calendário**. Eventos com banner, tipo e congregação, e opção de destaque no site. O banner aceita JPG, PNG ou WebP de até 15 MB; um arquivo maior é recusado com aviso já na escolha.
+Congregações com endereço, coordenadas para o mapa, **cor no calendário**, dados de **PIX** e **Wi-Fi** (com geração de **Placa PIX** EMV e **Placa Wi-Fi** em A4 com QR Code para impressão no templo). Eventos com banner, tipo e congregação, e opção de destaque no site. O banner aceita JPG, PNG ou WebP de até 15 MB; um arquivo maior é recusado com aviso já na escolha.
 
 | Congregações | Eventos |
 |---|---|
@@ -269,6 +271,57 @@ Compromissos de cada congregação e os gerais do Ministério, num calendário m
 Agenda semanal de cultos de cada congregação.
 
 ![Cultos](docs/telas/19-admin-cultos.jpg)
+
+### EBD, Departamentos, Cantina e Missão
+
+#### Escola Bíblica Dominical (EBD)
+
+Gestão completa da EBD em **Igreja e Agenda › Escola Bíblica Dominical**, por congregação:
+
+- **Classes, professores e alunos:** cadastro de classes (faixa etária/público), vínculo de professores (usuários que passam a fazer a chamada pelo celular sem precisar de perfil administrativo) e matrículas de membros ativos e crianças apresentadas. Visitantes/congregados podem ser incluídos diretamente na hora da chamada.
+- **Chamada pelo celular (`/membro/ebd-chamada.xhtml`):** marcação rápida de presença, Bíblias, revistas, visitantes, tema da lição e oferta da classe.
+- **Relatório do domingo, alertas e conferência:** consolidado dominical com PDF/CSV, conferência auditada das ofertas e alerta de ausências seguidas para cuidado pastoral.
+- **Escala anual de professores:** grade do 1º ao 5º domingo por classe (com PDF oficial) e aviso da próxima escala no portal do professor.
+
+| Relatório dominical da EBD | Escala anual de professores |
+|---|---|
+| ![Relatório da EBD](docs/telas/73-admin-ebd.jpg) | ![Escala de professores da EBD](docs/telas/74-admin-ebd-escala.jpg) |
+
+![Chamada da EBD pelo professor](docs/telas/75-membro-ebd-chamada.jpg)
+
+#### Departamentos e Quadro de Liderança
+
+Em **Igreja e Agenda › Departamentos**:
+
+- **Departamentos e integrantes:** cadastro por congregação (Jovens, Senhoras, Varões, Louvor, Infantil etc.), liderança com cargos, reuniões/ensaios com lista de presença tátil e exportação em PDF/CSV.
+- **Quadro anual de liderança:** registro das frentes de trabalho da congregação (com auto-preenchimento a partir dos cadastros de Pastores, Departamentos e EBD) e emissão do quadro oficial em PDF e CSV.
+
+| Departamentos e integrantes | Quadro anual de liderança |
+|---|---|
+| ![Departamentos](docs/telas/76-admin-departamentos.jpg) | ![Quadro de liderança](docs/telas/77-admin-quadro-lideranca.jpg) |
+
+#### Cantina e Caixa
+
+Em **Igreja e Agenda › Cantina e Caixa**:
+
+- **Livro-caixa Geral e por Departamento:** entradas (vendas, doações, recebimento de fiado) e saídas (compras de insumos), forma de pagamento, conferência auditada em dois passos (quem lançou × quem conferiu) e cancelamento lógico com motivo obrigatório (nunca exclusão física), com prestação de contas em PDF e CSV.
+- **Fiado / Caderneta digital vinculada ao membro:** registro de consumo fiado por CPF do membro com recebimento total ou parcial (que entra automaticamente no livro-caixa em regime de caixa). O membro acompanha eventuais pendências e o histórico de pagamentos no portal (`/membro/cantina.xhtml`).
+
+| Livro-caixa da Cantina | Fiado e histórico no Portal do Membro |
+|---|---|
+| ![Cantina e Caixa](docs/telas/78-admin-cantina.jpg) | ![Cantina no portal do membro](docs/telas/79-membro-cantina.jpg) |
+
+#### Missão e Cestas Básicas
+
+Em **Igreja e Agenda › Missão e Cestas**:
+
+- **Compromissos voluntários (Jan–Dez):** cadastro dos itens da cesta básica e acompanhamento mensal de entregas voluntárias, além de doações avulsas e registro das cestas entregues às famílias assistidas, com relatórios oficiais em PDF (paisagem) e CSV.
+- **Resumo coletivo na página inicial:** tanto o painel quanto o portal do membro exibem o card voluntário **Missão — Doações do mês**, mostrando o que já foi doado e o que ainda está precisando no mês (somente quantidades agregadas, preservando a privacidade de doadores e beneficiários — LGPD).
+- **Portal do membro (`/membro/missao.xhtml`):** cada membro consulta apenas os próprios compromissos e entregas.
+
+| Missão e Cestas no painel | Meus compromissos no Portal do Membro |
+|---|---|
+| ![Missão e Cestas](docs/telas/81-admin-missao.jpg) | ![Missão no portal do membro](docs/telas/82-membro-missao.jpg) |
 
 ### Conteúdo do site
 
@@ -373,6 +426,12 @@ Ofícios para a CONFRAMADEGO (separação ao diaconato e ao presbitério, consag
 | ![Aprovação do ofício](docs/telas/45-oficio-aprovacao.jpg) | ![Configuração dos ofícios](docs/telas/47-oficios-configuracao.jpg) |
 
 ![Ofício aprovado em PDF](docs/telas/46-oficio-pdf.jpg)
+
+#### Ofícios institucionais (ADEALGO)
+
+Além dos ofícios à convenção (`CONFRAMADEGO`), o sistema conta com livro e modelos prontos exclusivos para documentos institucionais do próprio Ministério (**Documentos e Relatórios › Ofícios ADEALGO**, com permissão própria `oficios_adealgo`): ata/normativas de reunião de líderes e obreiros, convocação, escala de zeladoria/limpeza e comunicado de quadro de liderança, mantendo aprovação, numeração anual e conferência por QR Code.
+
+![Livro de ofícios ADEALGO](docs/telas/80-admin-oficios-adealgo.jpg)
 
 #### Apresentação de crianças
 
@@ -636,14 +695,16 @@ O site, o painel e o portal do membro funcionam no celular (e podem ser instalad
 | ![Início do painel](docs/telas/celular/10-admin-painel.jpg) | ![Menu do painel](docs/telas/celular/10b-admin-menu.jpg) | ![Membros](docs/telas/celular/11-admin-membros.jpg) | ![Ficha do membro](docs/telas/celular/12-admin-membro-ficha.jpg) |
 | **Batismo e consagrações** | **Recepção: registrar visitante** | **Visitantes de hoje** | **Acompanhamento de visitantes** |
 | ![Batismo e consagrações](docs/telas/celular/13-admin-consagracoes.jpg) | ![Recepção: registrar visitante](docs/telas/celular/54-recepcao-visitantes.jpg) | ![Visitantes de hoje](docs/telas/celular/55-admin-visitantes-hoje.jpg) | ![Acompanhamento de visitantes](docs/telas/celular/56-admin-visitantes-acompanhamento.jpg) |
-| **Calendário do Ministério** | **Carteirinhas** | **Documentos** | **Cartas** |
-| ![Calendário do Ministério](docs/telas/celular/63-admin-calendario.jpg) | ![Carteirinhas](docs/telas/celular/22-admin-carteirinhas.jpg) | ![Documentos](docs/telas/celular/23-admin-documentos.jpg) | ![Cartas](docs/telas/celular/23b-admin-cartas.jpg) |
-| **Ofícios** | **Apresentações** | **Relatórios** | **Usuários** |
-| ![Ofícios](docs/telas/celular/43-oficios-livro.jpg) | ![Apresentações](docs/telas/celular/24-admin-apresentacoes.jpg) | ![Relatórios](docs/telas/celular/25-admin-relatorios.jpg) | ![Usuários](docs/telas/celular/28-admin-usuarios.jpg) |
-| **Privacidade (LGPD)** | **Portal: início** | **Portal: carteirinha** | **Portal: documentos** |
-| ![Privacidade (LGPD)](docs/telas/celular/52-admin-privacidade-aceites.jpg) | ![Portal: início](docs/telas/celular/34-membro-inicio.jpg) | ![Portal: carteirinha](docs/telas/celular/36-membro-carteirinha.jpg) | ![Portal: documentos](docs/telas/celular/37-membro-documentos.jpg) |
-| **Portal: pedidos do titular** | **Minha conta** |  |  |
-| ![Portal: pedidos do titular](docs/telas/celular/60-membro-pedidos.jpg) | ![Minha conta](docs/telas/celular/38-minha-conta.jpg) |  |  |
+| **Calendário do Ministério** | **Programação da semana** | **EBD (Painel)** | **Chamada da EBD** |
+| ![Calendário do Ministério](docs/telas/celular/63-admin-calendario.jpg) | ![Programação da semana](docs/telas/celular/69-admin-programacao-montagem.jpg) | ![EBD no celular](docs/telas/celular/73-admin-ebd.jpg) | ![Chamada da EBD no celular](docs/telas/celular/75-membro-ebd-chamada.jpg) |
+| **Departamentos** | **Cantina e Caixa** | **Missão e Cestas** | **Carteirinhas** |
+| ![Departamentos no celular](docs/telas/celular/76-admin-departamentos.jpg) | ![Cantina no celular](docs/telas/celular/78-admin-cantina.jpg) | ![Missão no celular](docs/telas/celular/81-admin-missao.jpg) | ![Carteirinhas](docs/telas/celular/22-admin-carteirinhas.jpg) |
+| **Documentos** | **Cartas** | **Ofícios** | **Apresentações** |
+| ![Documentos](docs/telas/celular/23-admin-documentos.jpg) | ![Cartas](docs/telas/celular/23b-admin-cartas.jpg) | ![Ofícios](docs/telas/celular/43-oficios-livro.jpg) | ![Apresentações](docs/telas/celular/24-admin-apresentacoes.jpg) |
+| **Relatórios** | **Usuários** | **Privacidade (LGPD)** | **Portal: início** |
+| ![Relatórios](docs/telas/celular/25-admin-relatorios.jpg) | ![Usuários](docs/telas/celular/28-admin-usuarios.jpg) | ![Privacidade (LGPD)](docs/telas/celular/52-admin-privacidade-aceites.jpg) | ![Portal: início](docs/telas/celular/34-membro-inicio.jpg) |
+| **Portal: carteirinha** | **Portal: documentos** | **Portal: pedidos do titular** | **Minha conta** |
+| ![Portal: carteirinha](docs/telas/celular/36-membro-carteirinha.jpg) | ![Portal: documentos](docs/telas/celular/37-membro-documentos.jpg) | ![Portal: pedidos do titular](docs/telas/celular/60-membro-pedidos.jpg) | ![Minha conta](docs/telas/celular/38-minha-conta.jpg) |
 
 ---
 
