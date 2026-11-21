@@ -260,7 +260,7 @@ Congregações com endereço, coordenadas para o mapa, **cor no calendário**, d
 
 #### Calendário do Ministério
 
-Compromissos de cada congregação e os gerais do Ministério, num calendário mensal. Clicar num dia cadastra; clicar num compromisso altera. Pastor e secretário cadastram só os da própria congregação; os gerais ficam com quem vê todas as congregações. Os eventos do site entram no calendário sozinhos. O mesmo calendário aparece no site, com a legenda de cores (clicar filtra por congregação) e os detalhes ao clicar no compromisso.
+Compromissos de cada congregação e os gerais do Ministério, num calendário mensal com suporte a **séries recorrentes** (semanal, quinzenal, mensal por dia fixo, **mensal por semana do mês** como 1º domingo Santa Ceia, ou anual — até 52 ocorrências, com edição/exclusão só da data clicada ou de toda a série futura). Clicar num dia cadastra; clicar num compromisso altera. Pastor e secretário cadastram só os da própria congregação; os gerais ficam com quem vê todas as congregações. Os eventos do site entram no calendário sozinhos e os compromissos podem ser importados diretamente na **Programação da semana** ou baixados em `.ics`. O mesmo calendário aparece no site, com a legenda de cores (clicar filtra por congregação) e os detalhes ao clicar no compromisso.
 
 | No painel | No site |
 |---|---|
@@ -322,6 +322,41 @@ Em **Igreja e Agenda › Missão e Cestas**:
 | Missão e Cestas no painel | Meus compromissos no Portal do Membro |
 |---|---|
 | ![Missão e Cestas](docs/telas/81-admin-missao.jpg) | ![Missão no portal do membro](docs/telas/82-membro-missao.jpg) |
+
+#### Tesouraria e Financeiro por Congregação
+
+Em **Igreja e Agenda › Tesouraria / Financeiro**:
+
+- **Livro-caixa mensal por congregação** com separação de saldos entre **Caixa Físico (dinheiro)** e **Conta Bancária / PIX**, transferências internas (depósito em banco e saque sem distorcer receitas/despesas), dupla conferência auditada e estorno lógico com motivo obrigatório.
+- **Fechamento mensal e Consolidado do Ministério:** fechar o mês trava alterações retroativas até reabertura auditada; a visão consolidada reúne todas as congregações do escopo.
+- **Prestação de contas (LGPD):** geração de **Balancete Mensal em PDF** (com entradas agregadas por categoria, sem nomes de dizimistas, e 3 linhas de assinatura), **Recibo Individual em PDF** e planilha CSV sem CPF.
+- **Meus Dízimos no Portal (`/membro/dizimos.xhtml`):** cada membro visualiza exclusivamente as próprias contribuições vinculadas ao seu CPF e baixa o recibo oficial em PDF. O recurso `financeiro` começa restrito ao administrador (liberação recomendada por usuário individual no Controle de Acesso para tesoureiros).
+
+| Livro-caixa e Tesouraria | Meus Dízimos e recibos no Portal |
+|---|---|
+| ![Tesouraria e Financeiro](docs/telas/83-admin-financeiro.jpg) | ![Meus Dízimos no portal](docs/telas/84-membro-dizimos.jpg) |
+
+#### Patrimônio e Inventário por Congregação
+
+Em **Igreja e Agenda › Patrimônio**:
+
+- **Cadastro de bens com tombamento automático** (`PAT-CC-NNNN`) ou manual por congregação, categorias de igreja (Som, Instrumentos, Projeção, Informática, Mobiliário, Climatização, Cozinha/Cantina, Imóvel), estado de conservação, valor estimado e responsável.
+- **Histórico auditado de movimentações:** empréstimos/retiradas com previsão de retorno, devoluções, envio/retorno de manutenção, transferências entre congregações e baixa lógica com motivo obrigatório.
+- **Documentos oficiais:** **Inventário em PDF**, **Termo de Responsabilidade de Empréstimo em PDF** e exportação em CSV.
+
+![Patrimônio e Inventário](docs/telas/85-admin-patrimonio.jpg)
+
+#### Atualizações Cadastrais e Atendimento Pastoral Sigiloso
+
+- **Atualização cadastral e foto pelo membro:** no Portal (`/membro/perfil.xhtml`), o membro propõe alterações de dados e envia nova foto 3×4 (redimensionada automaticamente). A secretaria analisa lado a lado (foto atual × foto proposta) em **Pessoas › Atualizações cadastrais** (`/admin/membros/atualizacoes.xhtml`) para aprovar ou recusar com motivo, sem sobrescrever o cadastro diretamente.
+- **Pedidos de Oração e Atendimento Pastoral (`/membro/pastoral.xhtml` e `/admin/pastoral/index.xhtml`):** canal privado onde o membro envia pedidos de oração, aconselhamento ou visita pastoral e acompanha o retorno e agendamento. No painel, o recurso `atendimento_pastoral` começa liberado **apenas para Pastores e Administradores** (sigilo pastoral: mensagens íntimas nunca entram no log geral de auditoria).
+- **Alertas no início do painel:** pendências de atualizações cadastrais e pedidos pastorais em aberto aparecem como contadores clicáveis no topo de `/admin/index.xhtml`.
+
+| Fila de atualizações cadastrais (secretaria) | Atendimento Pastoral sigiloso (pastor) |
+|---|---|
+| ![Atualizações cadastrais](docs/telas/86-admin-atualizacoes-cadastrais.jpg) | ![Atendimento pastoral](docs/telas/87-admin-pastoral.jpg) |
+
+![Oração e Atendimento Pastoral no Portal do Membro](docs/telas/88-membro-pastoral.jpg)
 
 ### Conteúdo do site
 
@@ -697,8 +732,10 @@ O site, o painel e o portal do membro funcionam no celular (e podem ser instalad
 | ![Batismo e consagrações](docs/telas/celular/13-admin-consagracoes.jpg) | ![Recepção: registrar visitante](docs/telas/celular/54-recepcao-visitantes.jpg) | ![Visitantes de hoje](docs/telas/celular/55-admin-visitantes-hoje.jpg) | ![Acompanhamento de visitantes](docs/telas/celular/56-admin-visitantes-acompanhamento.jpg) |
 | **Calendário do Ministério** | **Programação da semana** | **EBD (Painel)** | **Chamada da EBD** |
 | ![Calendário do Ministério](docs/telas/celular/63-admin-calendario.jpg) | ![Programação da semana](docs/telas/celular/69-admin-programacao-montagem.jpg) | ![EBD no celular](docs/telas/celular/73-admin-ebd.jpg) | ![Chamada da EBD no celular](docs/telas/celular/75-membro-ebd-chamada.jpg) |
-| **Departamentos** | **Cantina e Caixa** | **Missão e Cestas** | **Carteirinhas** |
-| ![Departamentos no celular](docs/telas/celular/76-admin-departamentos.jpg) | ![Cantina no celular](docs/telas/celular/78-admin-cantina.jpg) | ![Missão no celular](docs/telas/celular/81-admin-missao.jpg) | ![Carteirinhas](docs/telas/celular/22-admin-carteirinhas.jpg) |
+| **Departamentos** | **Cantina e Caixa** | **Missão e Cestas** | **Tesouraria / Financeiro** |
+| ![Departamentos no celular](docs/telas/celular/76-admin-departamentos.jpg) | ![Cantina no celular](docs/telas/celular/78-admin-cantina.jpg) | ![Missão no celular](docs/telas/celular/81-admin-missao.jpg) | ![Tesouraria no celular](docs/telas/celular/83-admin-financeiro.jpg) |
+| **Patrimônio** | **Atendimento Pastoral** | **Portal: Oração e Pastoral** | **Carteirinhas** |
+| ![Patrimônio no celular](docs/telas/celular/85-admin-patrimonio.jpg) | ![Pastoral no celular](docs/telas/celular/87-admin-pastoral.jpg) | ![Portal: Oração e Pastoral](docs/telas/celular/88-membro-pastoral.jpg) | ![Carteirinhas](docs/telas/celular/22-admin-carteirinhas.jpg) |
 | **Documentos** | **Cartas** | **Ofícios** | **Apresentações** |
 | ![Documentos](docs/telas/celular/23-admin-documentos.jpg) | ![Cartas](docs/telas/celular/23b-admin-cartas.jpg) | ![Ofícios](docs/telas/celular/43-oficios-livro.jpg) | ![Apresentações](docs/telas/celular/24-admin-apresentacoes.jpg) |
 | **Relatórios** | **Usuários** | **Privacidade (LGPD)** | **Portal: início** |
