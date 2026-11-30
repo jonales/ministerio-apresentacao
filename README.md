@@ -130,16 +130,17 @@ O início do painel reúne:
 
 Substitui as duas artes feitas à mão (escala de consagração e programação semanal): o que é preenchido uma vez aparece em todos os lugares. Fica em **Igreja e Agenda › Programação da semana**, por congregação.
 
-- **Abrir a semana:** a partir da agenda fixa da tela Cultos, da semana anterior (copia horários e pessoas; o que estava marcado "só nesta semana" fica de fora) ou em branco.
+- **Abrir a semana:** a partir da agenda fixa da tela Cultos, da semana anterior (copia horários e pessoas; o que estava com **Copiar para a próxima semana** desmarcado fica de fora) ou em branco.
 - **Rascunho:** o pastor ou o secretário vai preenchendo durante a semana e clica em **Salvar rascunho**. Enquanto for rascunho, só quem monta vê. Se duas pessoas estiverem com a mesma semana aberta, a segunda a salvar é avisada, para uma não apagar o trabalho da outra.
 - **Escala de consagração:** um clique cria de segunda a sexta no horário informado (dá para incluir ou tirar dias). Dia sem pessoa aparece como "A definir".
 - **Programação:** para cada dia, horário, culto ou atividade, quem dirige, quem prega, responsável, departamento e observação. Dia sem item aparece como "Livre".
-- **Pessoas:** digite e escolha na lista (pastores e membros ativos da congregação) para ligar à pessoa, com título (Diac., Presb., Miss., Pr.) e foto. Pregador visitante ou ficha ainda inativa pode ser digitado: sai só o nome.
+- **Pessoas:** digite e escolha na lista (pastores e membros ativos da congregação) para ligar à pessoa, com o título do cargo eclesiástico e foto: "Pr. Moacir", "Diac. Ana", "Aux. Pedro", "Ir. João", "Irª Maria" (membro sem cargo). Quando o primeiro nome repete, saem os dois primeiros nomes ("Irª Ana Paula"). Pregador visitante ou ficha ainda inativa pode ser digitado: sai só o nome. A mesma sugestão de nomes está na escala da EBD, no Quadro de Liderança, no Patrimônio e no Acompanhamento de visitantes.
+- **Cada item tem duas caixas:** **Aparecer no site** (entra no calendário do site) e **Copiar para a próxima semana**. Um item novo numa semana que já tem os cultos fixos vem com a primeira marcada e a segunda desmarcada, como um evento só daquela semana.
 - **Publicar:** a semana aparece no início do painel e no portal dos membros da congregação, com o dia de hoje em destaque. No domingo já aparece a semana seguinte, junto com o que ainda há hoje. Dá para corrigir depois de publicada ou voltar para rascunho; essas ações ficam na auditoria.
 - **Modo leitura:** a semana em letra grande, para ler no culto de domingo.
 - **Site público:** a janela "Nossos Cultos" mostra a semana publicada em curso, só com dia, hora e nome do culto (e quem prega, se já estiver em Pastores). Sem semana publicada, continua a agenda fixa. A escala de consagração e os demais nomes só aparecem depois do login, para os membros da congregação.
 - **Recepção:** o registro de visitantes sugere os cultos do dia da semana publicada.
-- **Calendário:** o que foi marcado "só nesta semana" entra no calendário, sem as pessoas.
+- **Calendário:** o que foi marcado **Aparecer no site** entra no calendário, sem as pessoas. O que veio do próprio Calendário ("Importar do Calendário") não aparece duas vezes.
 - **Imagens para o WhatsApp:** depois de publicar, os botões **Imagem da programação** e **Imagem da consagração** geram uma imagem pronta (900 × 1600), no lugar das artes feitas à mão. A letra diminui para caber em semanas cheias.
 - **Minhas escalas:** no portal, cada pessoa vê o que tem de hoje em diante nas semanas publicadas, com um card no início.
 - **Lembrete por e-mail:** na véspera, a partir das 18h, cada pessoa recebe o que tem no dia seguinte. Fica desligado até ser ligado em **Comunicação › Modelos de e-mail** (modelo **Lembrete de escala**) e segue a escolha de receber e-mails do membro.
@@ -191,7 +192,7 @@ Dados pessoais, foto, congregação, estado civil, filiação, contato e endere�
 
 #### Batismo e consagrações
 
-Registro do batismo nas águas e das consagrações do membro (diácono/diaconisa, presbítero, evangelista, missionário(a), pastor). **É daqui que saem os certificados de batismo, separação, consagração e ordenação.** Cada certificado é numerado (`BT-2026-000012` para batismo, `CS-...` para consagração), usa a arte do seu tipo e traz a data, a congregação e quem apresentou/oficiou. As vias e o cancelamento funcionam como nas apresentações. A função do membro (usada nas cartas e nas carteirinhas) é a consagração mais recente, ignorando o batismo.
+Registro do batismo nas águas e das consagrações do membro (diácono/diaconisa, presbítero, evangelista, missionário(a), pastor). **É daqui que saem os certificados de batismo, separação, consagração e ordenação.** Cada certificado é numerado (`BT-2026-000012` para batismo, `CS-...` para consagração), usa a arte do seu tipo e traz a data, a congregação e quem apresentou/oficiou (ao digitar, a lista sugere os pastores e demais com cargo, com título e nome completo: "Pr. Moacir de Sousa"). As vias e o cancelamento funcionam como nas apresentações. A função do membro (usada nas cartas e nas carteirinhas) é a consagração mais recente, ignorando o batismo.
 
 ![Batismo e consagrações](docs/telas/13-admin-consagracoes.jpg)
 
@@ -281,7 +282,7 @@ Gestão completa da EBD em **Igreja e Agenda › Escola Bíblica Dominical**, po
 - **Classes, professores e alunos:** cadastro de classes (faixa etária/público), vínculo de professores (usuários que passam a fazer a chamada pelo celular sem precisar de perfil administrativo) e matrículas de membros ativos e crianças apresentadas. Visitantes/congregados podem ser incluídos diretamente na hora da chamada.
 - **Chamada pelo celular (`/membro/ebd-chamada.xhtml`):** marcação rápida de presença, Bíblias, revistas, visitantes, tema da lição e oferta da classe.
 - **Relatório do domingo, alertas e conferência:** consolidado dominical com PDF/CSV, conferência auditada das ofertas e alerta de ausências seguidas para cuidado pastoral.
-- **Escala anual de professores:** grade do 1º ao 5º domingo por classe (com PDF oficial) e aviso da próxima escala no portal do professor.
+- **Escala anual de professores:** grade do 1º ao 5º domingo por classe (com PDF oficial) e aviso da próxima escala no portal do professor. Os nomes são sugeridos como nas escalas ("Pr. Bruno", "Diac. Ana"), inclusive no **Gerar rodízio automático** e no "Prof.:" do relatório do domingo.
 
 | Relatório dominical da EBD | Escala anual de professores |
 |---|---|
@@ -293,8 +294,8 @@ Gestão completa da EBD em **Igreja e Agenda › Escola Bíblica Dominical**, po
 
 Em **Igreja e Agenda › Departamentos**:
 
-- **Departamentos e integrantes:** cadastro por congregação (Jovens, Senhoras, Varões, Louvor, Infantil etc.), liderança com cargos, reuniões/ensaios com lista de presença tátil e exportação em PDF/CSV.
-- **Quadro anual de liderança:** registro das frentes de trabalho da congregação (com auto-preenchimento a partir dos cadastros de Pastores, Departamentos e EBD) e emissão do quadro oficial em PDF e CSV.
+- **Departamentos e integrantes:** cadastro por congregação com nome, sigla e **público** (Crianças, Adolescentes, Jovens, Senhoras, Varões, Casais, Terceira idade ou Todas as idades: "Flores do Jardim" é de Crianças), liderança com cargos, reuniões/ensaios com lista de presença tátil e exportação em PDF/CSV.
+- **Quadro anual de liderança:** registro das frentes de trabalho da congregação, com auto-preenchimento a partir dos cadastros de Pastores, Departamentos (pelo público) e EBD, e emissão do quadro oficial em PDF e CSV. Os responsáveis saem como nas escalas ("Aux. Pedro / Pr. Bruno"); ao digitar, a lista sugere o nome depois da "/".
 
 | Departamentos e integrantes | Quadro anual de liderança |
 |---|---|
@@ -654,6 +655,7 @@ Os três primeiros têm uma chave **liga/desliga** e começam **desligados**.
 #### Minha conta e "Esqueci minha senha"
 
 - **Minha conta:** clicar no nome do usuário, no topo de qualquer tela, abre a página. Lá ele altera nome, e-mail e foto e troca a senha, informando a senha atual. Login, perfil, congregação e vínculo de membro aparecem só para leitura: quem altera é a secretaria.
+- **Ver a senha digitada:** o ícone de olho, no campo de senha do login, de Minha conta e da troca de senha, mostra ou esconde o que foi digitado.
 - **Esqueci minha senha:** fica na tela de login. O usuário informa o login ou o e-mail e recebe um link válido por 1 hora.
   - A resposta é sempre a mesma, para não revelar quais contas existem.
   - São no máximo 3 pedidos por hora para cada conta.
