@@ -6,7 +6,7 @@ Sistema da **Assembleia de Deus Missão de Águas Lindas de Goiás (ADEALGO)**, 
 - **Painel administrativo**: secretaria da igreja, com cadastro de membros, documentos, carteirinhas, relatórios e o conteúdo do site.
 - **Portal do membro**: cada membro consulta os próprios dados, carteirinhas e documentos.
 
-> As telas abaixo foram capturadas em 21/11/2026, num banco só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
+> **Versão 1.0.0** · As telas abaixo foram capturadas em 09/12/2026, num banco de homologação só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
 
 ## Sumário
 
@@ -166,7 +166,7 @@ Recados para a congregação: título, texto, para qual congregação (ou todas)
 
 #### Lista de membros
 
-Busca por nome, CPF e congregação. Pela lista se acessa a ficha, as consagrações, as movimentações, as disciplinas e a carteirinha de cada membro.
+Busca por nome, CPF e congregação. Pela lista se acessa a ficha, as consagrações, as movimentações, as disciplinas e a carteirinha de cada membro. O encerramento de cadastro é feito por **inativação** com motivo auditado (a exclusão física fica restrita ao administrador para cadastros duplicados). Quem não possui permissão de **dados sensíveis** vê CPF e celular mascarados e a ficha em modo resumido.
 
 ![Lista de membros](docs/telas/11-admin-membros.jpg)
 
@@ -176,7 +176,7 @@ Busca por nome, CPF e congregação. Pela lista se acessa a ficha, as consagraç
 
 1. **Baixar modelo (CSV)** e preencher uma linha por membro no Excel ou no Google Planilhas. Obrigatórias: `cpf`, `nome`, `nascimento`, `estado_civil` e `congregacao` (nome ou número). Opcionais: `sexo`, `celular`, `email`, `endereco`, `cidade`, `uf`, `cep`, `pai`, `mae`, `ficha`.
 2. **Conferir planilha:** o sistema mostra cada linha como *Pronto* ou *Erro*, com o que corrigir (CPF inválido ou já cadastrado, data impossível, congregação de fora etc.). Nada é gravado nessa etapa.
-3. **Cadastrar:** entram só as linhas sem erro, pelo mesmo cadastro da tela (histórico de congregação, acesso ao portal e e-mail de boas-vindas). Membro já cadastrado não é alterado.
+3. **Cadastrar:** entram só as linhas sem erro, pelo mesmo cadastro da tela (histórico de congregação e e-mail de boas-vindas; o acesso ao portal é liberado sob demanda em **Usuários** ou pela ficha). Membro já cadastrado não é alterado.
 
 Aceita `;` ou `,` como separador e arquivos salvos pelo Excel (Windows-1252) ou em UTF-8. Até 2.000 membros por arquivo.
 
@@ -518,10 +518,10 @@ Usuários do sistema com perfil (Administrador, Pastor, Secretário, Recepção 
 - **Hierarquia:** só o administrador vê, edita, exclui ou manda link de senha para outro administrador, e só ele dá esse perfil. Os demais só dão perfis até o próprio (o secretário cria secretário, recepção e membro; o pastor, até pastor), só veem e editam usuários das próprias congregações e não mudam o próprio perfil nem as próprias congregações. Tentativa negada fica na Auditoria geral. "Novo usuário" começa como Membro.
 
 - **E-mail:** usado em "Esqueci minha senha" e nos avisos da conta. Não pode se repetir entre usuários.
-- **Conta nova sem senha:** com o envio de e-mails ligado, a secretaria pode deixar a senha em branco e marcar "Enviar e-mail para o usuário definir a própria senha". O usuário recebe o login e um link (válido por 48 horas). Na edição, "Enviar link de nova senha" reenvia o link.
+- **Acesso seguro sem senha definida pela secretaria:** a secretaria não digita senha para outro usuário. Com o envio de e-mails ligado, o sistema envia um link (válido por 48 horas) para o usuário definir a própria senha; para quem não tem e-mail, gera uma **senha provisória** exibida uma única vez, com troca obrigatória no primeiro acesso. Na edição, "Enviar link de nova senha" reenvia o link.
 - **Senha:** mínimo de 8 caracteres, com letras e números (vale também para Minha conta e para os links do e-mail).
-- **Vínculo com membro:** o CPF do membro é obrigatório para Membro, Pastor e Secretário e opcional para o Administrador. Com o vínculo, o usuário ganha a "Minha área" do portal. Todo membro cadastrado já ganha um usuário com perfil Membro: para torná-lo pastor ou secretário, edite esse usuário e troque o perfil.
-- **Congregações:** ao escolher Pastor ou Secretário aparecem a **congregação principal** (a dos documentos que ele assina) e **"Também atende"**, para marcar outras congregações. Sem "Ver todas as congregações", ele vê a principal e as marcadas.
+- **Vínculo com membro e liberação de acesso:** o CPF do membro é obrigatório para Membro, Pastor e Secretário e opcional para o Administrador. Com o vínculo, o usuário ganha a "Minha área" do portal. Cadastrar ou importar um membro não cria o acesso automaticamente: quem possui permissão de **liberar acesso** cria os usuários em lote em **Usuários › Liberar acesso de membros** ou individualmente pela ficha do membro (com aviso no início do painel quando há membros aguardando acesso).
+- **Congregações:** ao escolher Pastor ou Secretário aparecem a **congregação principal** (a dos documentos que ele assina) e **"Também atende"**, para marcar outras congregações. O alcance de leitura (próprias congregações ou todas) é definido por módulo no Controle de acesso; alterações de perfil, congregações ou situação refletem automaticamente nas sessões ativas.
 
 ![Usuários](docs/telas/28-admin-usuarios.jpg)
 
@@ -538,13 +538,13 @@ Somente o administrador acessa (**Administração > Servidor de e-mail**). A tel
 
 #### Controle de acesso
 
-Matriz de permissões por perfil: visualizar, editar e emitir em cada módulo. Inclui a permissão **"Ver todas as congregações"**.
+Matriz de permissões granulares por perfil e módulo (visualizar, editar e emitir), com definição de **alcance de leitura por módulo** (coluna **Ver em**: próprias congregações ou todas) e permissões dedicadas para **Portaria**, **Liberar acesso** e **Dados sensíveis**. Na aba **Por usuário**, exceções individuais exigem **motivo obrigatório**, aceitam **prazo de validade** (*Vale até*) com expiração automática diária e exibem aviso das exceções afetadas caso o perfil do usuário seja alterado.
 
 ![Controle de acesso](docs/telas/29-admin-controle-acesso.jpg)
 
 #### Log de emissões e auditorias
 
-Registro de cada documento emitido, das tentativas de login e das alterações críticas, com filtros.
+Registro de cada documento emitido, das tentativas de login e das alterações críticas, com filtros e paginação direta no banco (Log de autenticação e Auditoria geral). A **Auditoria geral** inclui a aba **Permissões**, com histórico imutável (antes, depois e motivo) de toda alteração na matriz ou nas exceções individuais.
 
 Na **Auditoria de Autenticação** aparece a origem de cada IP (Brasil ou exterior) e os IPs com mais falhas. O login e as áreas restritas só aceitam acessos do Brasil; o site continua aberto a qualquer país. Um IP ou faixa pode ser **bloqueado** (ex.: quem tenta vários e-mails) ou **liberado** (ex.: membro viajando) na mesma tela.
 
@@ -754,8 +754,8 @@ O site, o painel e o portal do membro funcionam no celular (e podem ser instalad
 | **Administrador** | Todo o painel. Somente ele acessa controle de acesso, auditorias e modelos de documento. |
 | **Pastor** | Painel conforme a matriz de **Controle de Acesso**. |
 | **Secretário** | Painel conforme a matriz de **Controle de Acesso**. |
-| **Recepção** | Porteiro: só a página **Registrar visitante**, da própria congregação. O acesso vem da permissão *Editar* em Visitantes (Controle de Acesso > Recepção), e não do perfil em si. |
-| **Membro** | Somente o portal do membro. |
+| **Recepção** | Portaria: acesso à página **Registrar visitante**, da própria congregação. O acesso vem da permissão própria de **Portaria** (concedível também a um Membro como exceção individual na própria congregação). |
+| **Membro** | Portal do membro (incluindo **Meu departamento** para líderes e vice-líderes ativos e chamadas da EBD para professores), além de exceções individuais concedíveis como a Portaria. |
 
 Qualquer perfil vinculado a um cadastro de membro também tem o portal do membro para os próprios dados (seção **Minha área**).
 
