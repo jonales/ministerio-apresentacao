@@ -6,7 +6,7 @@ Sistema da **Assembleia de Deus Missão de Águas Lindas de Goiás (ADEALGO)**, 
 - **Painel administrativo**: secretaria da igreja, com cadastro de membros, documentos, carteirinhas, relatórios e o conteúdo do site.
 - **Portal do membro**: cada membro consulta os próprios dados, carteirinhas e documentos.
 
-> **Versão 1.0.0** · As telas abaixo foram capturadas em 09/12/2026, num banco de homologação só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
+> **Versão 1.1.0** · As telas abaixo foram capturadas em 11/12/2026, num banco de homologação só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
 
 ## Sumário
 
@@ -124,7 +124,11 @@ O início do painel reúne:
 - **Aniversariantes do mês**, separados por congregação, com o do dia marcado "Hoje" (para quem vê Membros; pastor e secretário veem só as próprias congregações).
 - **Atalhos rápidos** e o card **Contribua com o Ministério**, com a chave PIX (botão de copiar) e os dados bancários. O mesmo card aparece no início do portal do membro; o rodapé do site traz também o QR Code.
 
-![Início do painel](docs/telas/10-admin-painel.jpg)
+- **Tema escuro marsala:** o botão no topo do painel, do portal do membro e da recepção alterna entre o tema claro e o tema escuro marsala suave (com contraste WCAG AA, carregamento sem piscada e preferência salva no navegador). O site público permanece sempre no tema claro.
+
+| Tema claro | Tema escuro marsala |
+|---|---|
+| ![Início do painel](docs/telas/10-admin-painel.jpg) | ![Início do painel no tema escuro](docs/telas/10c-admin-painel-escuro.jpg) |
 
 #### Programação da semana
 
@@ -687,9 +691,9 @@ O membro entra com o próprio login e usa o mesmo menu lateral do painel.
 
 Administrador, pastor e secretário também podem ser membros. Se o usuário tiver um cadastro de membro vinculado (em **Usuários**), o menu do painel ganha a seção **Minha área** com Meu Perfil, Minha Carteirinha, Meus Documentos e Privacidade, e o início do painel mostra os mesmos atalhos. No portal, um link leva de volta ao **Painel administrativo**. Esses perfis também aceitam o termo de privacidade no primeiro acesso ao portal e emitem, baixam e adicionam à Wallet a própria carteirinha, como qualquer membro. Sem cadastro vinculado, as páginas do portal levam de volta ao painel.
 
-| Início | Meu Perfil |
-|---|---|
-| ![Início do portal](docs/telas/34-membro-inicio.jpg) | ![Meu perfil](docs/telas/35-membro-perfil.jpg) |
+| Início (tema claro) | Início (tema escuro) | Meu Perfil |
+|---|---|---|
+| ![Início do portal](docs/telas/34-membro-inicio.jpg) | ![Início do portal no tema escuro](docs/telas/34b-membro-inicio-escuro.jpg) | ![Meu perfil](docs/telas/35-membro-perfil.jpg) |
 
 **Privacidade (LGPD)**: no primeiro acesso, o membro lê o termo de privacidade e confirma as autorizações:
 
