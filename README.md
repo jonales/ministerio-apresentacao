@@ -6,7 +6,7 @@ Sistema da **Assembleia de Deus Missão de Águas Lindas de Goiás (ADEALGO)**, 
 - **Painel administrativo**: secretaria da igreja, com cadastro de membros, documentos, carteirinhas, relatórios e o conteúdo do site.
 - **Portal do membro**: cada membro consulta os próprios dados, carteirinhas e documentos.
 
-> **Versão 1.1.0** · As telas abaixo foram capturadas em 11/12/2026, num banco de homologação só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
+> **Versão 1.2.0** · As telas abaixo foram capturadas em 15/12/2026, num banco de homologação só com dados de teste: nomes, CPFs e telefones são fictícios. Cada tela também aparece no celular, em [Telas no celular](#telas-no-celular).
 
 ## Sumário
 
@@ -114,7 +114,7 @@ O site se adapta a telas pequenas. O botão **Área Restrita** leva ao login.
 
 ## Painel administrativo
 
-O menu lateral é organizado em grupos: Pessoas, Igreja e Agenda, Documentos e Relatórios, Comunicação e Administração. Cada perfil vê somente os itens a que tem permissão.
+O menu lateral é organizado em grupos: Pessoas, Igreja e Agenda, Documentos e Relatórios, Comunicação e Administração. Cada pessoa vê somente os itens a que tem permissão, e um grupo sem nenhum item liberado não aparece. O menu pode ser recolhido e continua assim nas outras páginas; o desenho no topo dele é escolhido pelo administrador em **Administração › Marca do menu**.
 
 O início do painel reúne:
 
@@ -124,7 +124,7 @@ O início do painel reúne:
 - **Aniversariantes do mês**, separados por congregação, com o do dia marcado "Hoje" (para quem vê Membros; pastor e secretário veem só as próprias congregações).
 - **Atalhos rápidos** e o card **Contribua com o Ministério**, com a chave PIX (botão de copiar) e os dados bancários. O mesmo card aparece no início do portal do membro; o rodapé do site traz também o QR Code.
 
-- **Tema escuro marsala:** o botão no topo do painel, do portal do membro e da recepção alterna entre o tema claro e o tema escuro marsala suave (com contraste WCAG AA, carregamento sem piscada e preferência salva no navegador). O site público permanece sempre no tema claro.
+- **Tema escuro marsala:** o botão no topo do painel e do portal do membro alterna entre o tema claro e o tema escuro marsala suave (com contraste WCAG AA, carregamento sem piscada e preferência salva no navegador). O site público permanece sempre no tema claro.
 
 | Tema claro | Tema escuro marsala |
 |---|---|
@@ -143,7 +143,7 @@ Substitui as duas artes feitas à mão (escala de consagração e programação 
 - **Publicar:** a semana aparece no início do painel e no portal dos membros da congregação, com o dia de hoje em destaque. No domingo já aparece a semana seguinte, junto com o que ainda há hoje. Dá para corrigir depois de publicada ou voltar para rascunho; essas ações ficam na auditoria.
 - **Modo leitura:** a semana em letra grande, para ler no culto de domingo.
 - **Site público:** a janela "Nossos Cultos" mostra a semana publicada em curso, só com dia, hora e nome do culto (e quem prega, se já estiver em Pastores). Sem semana publicada, continua a agenda fixa. A escala de consagração e os demais nomes só aparecem depois do login, para os membros da congregação.
-- **Recepção:** o registro de visitantes sugere os cultos do dia da semana publicada.
+- **Portaria:** o registro de visitantes sugere os cultos do dia da semana publicada.
 - **Calendário:** o que foi marcado **Aparecer no site** entra no calendário, sem as pessoas. O que veio do próprio Calendário ("Importar do Calendário") não aparece duas vezes.
 - **Imagens para o WhatsApp:** depois de publicar, os botões **Imagem da programação** e **Imagem da consagração** geram uma imagem pronta (900 × 1600), no lugar das artes feitas à mão. A letra diminui para caber em semanas cheias.
 - **Minhas escalas:** no portal, cada pessoa vê o que tem de hoje em diante nas semanas publicadas, com um card no início.
@@ -170,7 +170,7 @@ Recados para a congregação: título, texto, para qual congregação (ou todas)
 
 #### Lista de membros
 
-Busca por nome, CPF e congregação. Pela lista se acessa a ficha, as consagrações, as movimentações, as disciplinas e a carteirinha de cada membro. O encerramento de cadastro é feito por **inativação** com motivo auditado (a exclusão física fica restrita ao administrador para cadastros duplicados). Quem não possui permissão de **dados sensíveis** vê CPF e celular mascarados e a ficha em modo resumido.
+A lista abre só com os membros ativos e filtra enquanto o nome é digitado; há também filtros por CPF, congregação e situação. Cada pessoa mostra a sua faixa etária da CPAD, calculada pela data de nascimento e pelo estado civil. Pela lista se acessa a ficha, as consagrações, as movimentações, as disciplinas e a carteirinha de cada membro. O encerramento de cadastro é feito por **inativação** com motivo auditado (a exclusão física fica restrita ao administrador para cadastros duplicados), e um cadastro inativo volta pelo menu da linha, em **Ativar cadastro**. Quem não possui permissão de **dados sensíveis** vê CPF e celular mascarados e a ficha em modo resumido.
 
 ![Lista de membros](docs/telas/11-admin-membros.jpg)
 
@@ -178,7 +178,7 @@ Busca por nome, CPF e congregação. Pela lista se acessa a ficha, as consagraç
 
 **Pessoas › Importar planilha** (permissão *Editar* em Membros) cadastra vários membros de uma vez:
 
-1. **Baixar modelo (CSV)** e preencher uma linha por membro no Excel ou no Google Planilhas. Obrigatórias: `cpf`, `nome`, `nascimento`, `estado_civil` e `congregacao` (nome ou número). Opcionais: `sexo`, `celular`, `email`, `endereco`, `cidade`, `uf`, `cep`, `pai`, `mae`, `ficha`.
+1. **Baixar modelo (CSV)** e preencher uma linha por membro no Excel ou no Google Planilhas. Obrigatórias: `cpf`, `nome`, `nascimento`, `estado_civil`, `congregacao` (nome ou número), `celular` e `email`. Opcionais: `sexo`, `endereco`, `cidade`, `uf`, `cep`, `pai`, `mae`, `ficha`.
 2. **Conferir planilha:** o sistema mostra cada linha como *Pronto* ou *Erro*, com o que corrigir (CPF inválido ou já cadastrado, data impossível, congregação de fora etc.). Nada é gravado nessa etapa.
 3. **Cadastrar:** entram só as linhas sem erro, pelo mesmo cadastro da tela (histórico de congregação e e-mail de boas-vindas; o acesso ao portal é liberado sob demanda em **Usuários** ou pela ficha). Membro já cadastrado não é alterado.
 
@@ -190,7 +190,7 @@ Aceita `;` ou `,` como separador e arquivos salvos pelo Excel (Windows-1252) ou 
 
 #### Ficha do membro
 
-Dados pessoais, foto, congregação, estado civil, filiação, contato e endereço.
+Dados pessoais, foto, congregação, estado civil, filiação, contato e endereço. Celular e e-mail são obrigatórios.
 
 ![Ficha do membro](docs/telas/12-admin-membro-ficha.jpg)
 
@@ -212,12 +212,12 @@ Histórico de admissão, saída e retorno do membro.
 
 Registro simples de quem visita a igreja, para apresentar no culto e, mais adiante, ligar e marcar visita.
 
-- **Porteiro (perfil Recepção):** usuário próprio, ligado à congregação. Ao entrar, cai direto na página **Registrar visitante**, feita para o celular.
+- **Porteiro:** é um membro com a permissão de **Portaria**. O menu dele ganha a página **Registrar visitante**, feita para o celular.
   - Campos obrigatórios: nome completo e celular com DDD.
   - Campos opcionais: primeira vez na igreja, quem convidou e bairro.
   - **Aceita receber contato:** sem esse "sim", a igreja não liga nem marca visita (LGPD).
   - O culto vem da agenda da congregação (**Igreja e Agenda › Cultos**). O sistema sugere o culto do horário e o porteiro pode trocar.
-  - Abaixo, os nomes registrados hoje na congregação, sem telefone, com os botões para corrigir a digitação ou remover um lançamento errado. O porteiro não entra no painel.
+  - Abaixo, os nomes registrados hoje na congregação, sem telefone, com os botões para corrigir a digitação ou remover um lançamento errado. A Portaria não abre as telas do painel.
 - **Mesma pessoa:** o mesmo celular na mesma congregação é a mesma pessoa; quem volta aparece como "2ª visita", "3ª visita" e assim por diante. O mesmo celular não é registrado duas vezes no mesmo dia.
 - **Visitantes de hoje (pastor):** menu **Pessoas › Visitantes de hoje**. Só os nomes, em letra grande, separados por culto, com "primeira vez", o número da visita e quem convidou. A página se atualiza sozinha a cada 30 segundos, e um toque no nome marca como apresentado.
 - **Acompanhamento (pastor e secretaria):** menu **Pessoas › Acompanhamento de visitantes**.
@@ -257,11 +257,13 @@ Cadastro vinculado a um membro, escolhido por nome ou CPF: nome, WhatsApp e cong
 
 #### Congregações e eventos
 
-Congregações com endereço, coordenadas para o mapa, **cor no calendário**, dados de **PIX** e **Wi-Fi** (com geração de **Placa PIX** EMV e **Placa Wi-Fi** em A4 com QR Code para impressão no templo). Eventos com banner, tipo e congregação, e opção de destaque no site. O banner aceita JPG, PNG ou WebP de até 15 MB; um arquivo maior é recusado com aviso já na escolha.
+Congregações com endereço, coordenadas para o mapa, **cor no calendário**, dados de **PIX** e **Wi-Fi** (com geração de **Placa PIX** EMV e **Placa Wi-Fi** em A4 com QR Code para impressão no templo). **Imprimir placas** gera as placas de várias congregações num PDF só, uma por folha; a congregação sem rede cadastrada fica sem a de Wi-Fi. Eventos com banner, tipo e congregação, e opção de destaque no site. O banner aceita JPG, PNG ou WebP de até 15 MB; um arquivo maior é recusado com aviso já na escolha.
 
 | Congregações | Eventos |
 |---|---|
 | ![Congregações](docs/telas/17-admin-congregacoes.jpg) | ![Eventos](docs/telas/18-admin-eventos.jpg) |
+
+![Imprimir placas de várias congregações](docs/telas/17b-admin-placas-lote.jpg)
 
 #### Calendário do Ministério
 
@@ -283,7 +285,7 @@ Agenda semanal de cultos de cada congregação.
 
 Gestão completa da EBD em **Igreja e Agenda › Escola Bíblica Dominical**, por congregação:
 
-- **Classes, professores e alunos:** cadastro de classes (faixa etária/público), vínculo de professores (usuários que passam a fazer a chamada pelo celular sem precisar de perfil administrativo) e matrículas de membros ativos e crianças apresentadas. Visitantes/congregados podem ser incluídos diretamente na hora da chamada.
+- **Classes, professores e alunos:** cadastro de classes com as faixas etárias da CPAD que cada uma atende (na matrícula, quem está nessas faixas aparece primeiro e os demais geram só um aviso), vínculo de professores (usuários que passam a fazer a chamada pelo celular sem precisar de perfil administrativo) e matrículas de membros ativos e crianças apresentadas. Visitantes/congregados podem ser incluídos diretamente na hora da chamada.
 - **Chamada pelo celular (`/membro/ebd-chamada.xhtml`):** marcação rápida de presença, Bíblias, revistas, visitantes, tema da lição e oferta da classe.
 - **Relatório do domingo, alertas e conferência:** consolidado dominical com PDF/CSV, conferência auditada das ofertas e alerta de ausências seguidas para cuidado pastoral.
 - **Escala anual de professores:** grade do 1º ao 5º domingo por classe (com PDF oficial) e aviso da próxima escala no portal do professor. Os nomes são sugeridos como nas escalas ("Pr. Bruno", "Diac. Ana"), inclusive no **Gerar rodízio automático** e no "Prof.:" do relatório do domingo.
@@ -298,7 +300,7 @@ Gestão completa da EBD em **Igreja e Agenda › Escola Bíblica Dominical**, po
 
 Em **Igreja e Agenda › Departamentos**:
 
-- **Departamentos e integrantes:** cadastro por congregação com nome, sigla e **público** (Crianças, Adolescentes, Jovens, Senhoras, Varões, Casais, Terceira idade ou Todas as idades: "Flores do Jardim" é de Crianças), liderança com cargos, reuniões/ensaios com lista de presença tátil e exportação em PDF/CSV.
+- **Departamentos e integrantes:** cadastro por congregação com nome, sigla e **público** (Infantil, Pré-adolescentes, Adolescentes, Juvenis, Jovens, Adultos, Senhoras, Varões, Casais, Terceira idade ou Todas as idades), liderança com cargos, reuniões/ensaios com lista de presença tátil e exportação em PDF/CSV. O integrante que cuida da cantina é marcado como **operador**, com prazo opcional, sem mudar de cargo.
 - **Quadro anual de liderança:** registro das frentes de trabalho da congregação, com auto-preenchimento a partir dos cadastros de Pastores, Departamentos (pelo público) e EBD, e emissão do quadro oficial em PDF e CSV. Os responsáveis saem como nas escalas ("Aux. Pedro / Pr. Bruno"); ao digitar, a lista sugere o nome depois da "/".
 
 | Departamentos e integrantes | Quadro anual de liderança |
@@ -309,12 +311,18 @@ Em **Igreja e Agenda › Departamentos**:
 
 Em **Igreja e Agenda › Cantina e Caixa**:
 
-- **Livro-caixa Geral e por Departamento:** entradas (vendas, doações, recebimento de fiado) e saídas (compras de insumos), forma de pagamento, conferência auditada em dois passos (quem lançou × quem conferiu) e cancelamento lógico com motivo obrigatório (nunca exclusão física), com prestação de contas em PDF e CSV.
-- **Fiado / Caderneta digital vinculada ao membro:** registro de consumo fiado por CPF do membro com recebimento total ou parcial (que entra automaticamente no livro-caixa em regime de caixa). O membro acompanha eventuais pendências e o histórico de pagamentos no portal (`/membro/cantina.xhtml`).
+- **Uma cantina por departamento:** cada departamento tem produtos, vendas e caixa próprios, e a congregação tem a **Cantina da congregação**.
+- **Venda pelo celular:** o operador vende no portal (dinheiro, PIX, cartão ou fiado), abre o caixa com o troco e fecha com a contagem, que mostra sobra ou falta. Líder, vice e tesoureiro lançam compras, conferem os caixas e cadastram produtos.
+- **Livro-caixa:** entradas (vendas, doações, recebimento de fiado) e saídas (compras de insumos), forma de pagamento, conferência auditada, sempre por outra pessoa, e cancelamento lógico com motivo obrigatório (nunca exclusão física), com prestação de contas em PDF e CSV.
+- **Fiado / Caderneta digital vinculada ao membro:** registro de consumo fiado por CPF do membro com recebimento total ou parcial (que entra automaticamente no livro-caixa em regime de caixa) e limite por pessoa. O membro acompanha eventuais pendências e o histórico de pagamentos no portal (`/membro/cantina.xhtml`).
+- **Repasse à Tesouraria:** quem cuida da cantina informa o valor entregue, e a Tesouraria aceita ou recusa. Só o aceite, de outra pessoa, lança a saída na cantina e a entrada na Tesouraria.
+- **Consolidado:** resultado do período por cantina, por culto ou evento e mês a mês, com o valor repassado, os caixas a conferir e planilha CSV.
 
-| Livro-caixa da Cantina | Fiado e histórico no Portal do Membro |
+| Livro-caixa da Cantina | Consolidado das cantinas |
 |---|---|
-| ![Cantina e Caixa](docs/telas/78-admin-cantina.jpg) | ![Cantina no portal do membro](docs/telas/79-membro-cantina.jpg) |
+| ![Cantina e Caixa](docs/telas/78-admin-cantina.jpg) | ![Consolidado das cantinas](docs/telas/78b-admin-cantina-consolidado.jpg) |
+
+![Fiado e histórico no portal do membro](docs/telas/79-membro-cantina.jpg)
 
 #### Missão e Cestas Básicas
 
@@ -332,7 +340,7 @@ Em **Igreja e Agenda › Missão e Cestas**:
 
 Em **Igreja e Agenda › Tesouraria / Financeiro**:
 
-- **Livro-caixa mensal por congregação** com separação de saldos entre **Caixa Físico (dinheiro)** e **Conta Bancária / PIX**, transferências internas (depósito em banco e saque sem distorcer receitas/despesas), dupla conferência auditada e estorno lógico com motivo obrigatório.
+- **Livro-caixa mensal por congregação** com separação de saldos entre **Caixa Físico (dinheiro)** e **Conta Bancária / PIX**, transferências internas (depósito em banco e saque sem distorcer receitas/despesas), dupla conferência auditada (quem lançou não confere) e estorno lógico com motivo obrigatório. A aba **Repasses da cantina** recebe os valores entregues pelas cantinas.
 - **Fechamento mensal e Consolidado do Ministério:** fechar o mês trava alterações retroativas até reabertura auditada; a visão consolidada reúne todas as congregações do escopo.
 - **Prestação de contas (LGPD):** geração de **Balancete Mensal em PDF** (com entradas agregadas por categoria, sem nomes de dizimistas, e 3 linhas de assinatura), **Recibo Individual em PDF** e planilha CSV sem CPF.
 - **Meus Dízimos no Portal (`/membro/dizimos.xhtml`):** cada membro visualiza exclusivamente as próprias contribuições vinculadas ao seu CPF e baixa o recibo oficial em PDF. O recurso `financeiro` começa restrito ao administrador (liberação recomendada por usuário individual no Controle de Acesso para tesoureiros).
@@ -391,6 +399,7 @@ Carteirinhas do Ministério e da Convenção, impressas em PDF e exibidas como c
 - **Quem pode ter:** membros com congregação ativa. Crianças apresentadas ficam de fora. A carteirinha da **Convenção** é só para quem tem os números de registro da **CGADB** e da **CONFRAMADEGO** no cadastro do membro (campos na ficha).
 - **Situação** na lista: *Válida*, *Vencida*, *Suspensa*, *Cancelada*, *Substituída por nova via* ou *Sem vínculo ativo*. Membro em disciplina aparece como suspenso; membro desligado (última movimentação é uma saída) aparece sem vínculo ativo. Isso vale também na conferência pelo QR, que não mostra o motivo.
 - **Ações da secretaria:** PDF, *Nova via* (a anterior deixa de valer), *Suspender* e *Cancelar* (com motivo) e *Reativar*. Tudo fica registrado na Auditoria. Os filtros mostram quem ainda não tem carteirinha e quais vencem em 30 dias.
+- **Impressão em lote:** **Imprimir em lote** gera folhas A4 com 5 carteirinhas, frente e verso lado a lado, para recortar, dobrar e plastificar. Vale para os marcados ou para a lista filtrada (congregação, cargo, Ministério ou Convenção e "Ainda não impressas pela secretaria"), até 100 por lote. Antes de gerar, o resumo mostra quantas são reimpressão, quantas serão emitidas agora e quem fica de fora, com o motivo.
 - A foto só sai na carteirinha se o membro permitir no termo de privacidade (permitido por padrão).
 - **Assinatura do secretário:** configurada pelo administrador em **Administração > Assinatura das carteirinhas** (atalho também na tela de carteirinhas). Lá ele envia a **assinatura padrão** (imagem PNG ou JPG, com o nome e o cargo que saem abaixo da linha) e escolhe se ela vale para **todas as carteirinhas** ou se assina **o secretário da congregação do membro** (com a padrão para as congregações sem secretário). No modo por congregação, a congregação com mais de um secretário pode ter o seu escolhido; sem escolha, assina o primeiro. Entram os secretários ativos com assinatura enviada em **Usuários**, e abaixo do nome sai "Secretário(a) - congregação". **Sem nenhuma assinatura**, a carteirinha sai com a linha em branco para assinar à mão e só pela área administrativa (administrador, pastor ou secretário): no portal o membro vê o aviso para pedir o PDF na secretaria, e a carteirinha digital e a Wallet continuam valendo. A configuração vale para as próximas impressões, também das carteirinhas já emitidas.
 - **Google Wallet:** com a conta configurada (ver [Google Wallet](#google-wallet)), o membro vê o botão **Adicionar à Google Wallet** na carteirinha válida. O cartão leva nome, função, congregação, número, validade e o mesmo QR Code de conferência, sem CPF e sem foto, e embaixo a faixa verde e amarela com os logos da CGADB e da CONFRAMADEGO e o título da carteirinha impressa (imagens em `resources/images/wallet/`, geradas por `ferramentas/gerar_faixas_wallet.py`; desenho novo pede outro `?v=` em `GoogleWalletService`, porque o Google guarda a imagem em cache). O link de adicionar não altera um cartão que já está salvo no Google: ao adicionar de novo, o sistema atualiza o cartão antes, e o administrador tem na tela de carteirinhas o botão **Atualizar os cartões salvos na Google Wallet**, que leva um desenho novo a todos os cartões já salvos nos celulares. Suspender, reativar, cancelar ou emitir nova via atualiza o cartão já salvo no celular. Se o Google estiver fora do ar, a ação da secretaria vale assim mesmo e a falha fica no log. A tela de carteirinhas mostra se a Google Wallet está ativa.
@@ -400,6 +409,8 @@ Carteirinhas do Ministério e da Convenção, impressas em PDF e exibidas como c
 | Carteirinhas | Assinatura das carteirinhas |
 |---|---|
 | ![Carteirinhas](docs/telas/22-admin-carteirinhas.jpg) | ![Assinatura das carteirinhas](docs/telas/64-admin-assinatura-carteirinhas.jpg) |
+
+![Resumo antes de imprimir carteirinhas em lote](docs/telas/22b-admin-carteirinhas-lote.jpg)
 
 #### Documentos
 
@@ -421,6 +432,14 @@ Toda emissão segue o mesmo fluxo:
 O menu **Documentos** é a **pesquisa** de tudo que foi emitido: por membro, CPF, nº do documento, tipo e período. Por ele também se visualiza e reimprime cada documento (a reimpressão é o mesmo PDF e fica registrada).
 
 ![Documentos](docs/telas/23-admin-documentos.jpg)
+
+#### Certificados em lote
+
+O botão **Certificados em lote**, em Documentos, lista os batismos e consagrações de todos os membros, com filtros de período, tipo, congregação e situação, e gera um PDF só, com até 50 por vez. Em **Apresentações**, o mesmo botão vale para os certificados das crianças. O resumo mostra, antes de gerar, quantos são 1ª via, quantos são reimpressão, quem sai sem assinatura digitalizada e quem fica de fora. O lote nunca cria outra via de quem já tem certificado.
+
+| Certificados em lote | Resumo antes de gerar |
+|---|---|
+| ![Certificados em lote](docs/telas/23e-admin-certificados-lote.jpg) | ![Resumo do lote](docs/telas/23f-admin-certificados-resumo.jpg) |
 
 #### Cartas de mudança e recomendação
 
@@ -497,8 +516,8 @@ A apresentação é o registro oficial, e **é o único lugar onde o certificado
 
 Relatórios em PDF, nas cores do sistema, sempre só com as congregações que o usuário pode ver:
 
-- **Membros**: todos, ativos ou de uma congregação (nº da ficha, nome, CPF, tipo, congregação e celular).
-- **Aniversariantes do mês**: escolhe o mês; sai em ordem de dia, com a idade que a pessoa completa.
+- **Membros**: ativos, inativos ou todos, com filtros de congregação, cargo e faixa etária. Os inativos saem com a data e o motivo.
+- **Aniversariantes**: de um mês ou do ano inteiro, com a idade que a pessoa completa.
 - **Usuários do sistema**: login, perfil, e-mail, congregações, se está ligado a um membro e se está ativo. Aparece para quem tem acesso a Usuários; senhas nunca aparecem, e o administrador só aparece para outro administrador.
 
 ![Relatórios](docs/telas/25-admin-relatorios.jpg)
@@ -517,9 +536,9 @@ Modelos JasperReports com versão, situação e o perfil que pode emitir cada um
 
 #### Usuários
 
-Usuários do sistema com perfil (Administrador, Pastor, Secretário, Recepção ou Membro), e-mail, congregação e situação.
+Usuários do sistema com perfil (Administrador, Pastor, Secretário ou Membro), e-mail, congregação e situação.
 
-- **Hierarquia:** só o administrador vê, edita, exclui ou manda link de senha para outro administrador, e só ele dá esse perfil. Os demais só dão perfis até o próprio (o secretário cria secretário, recepção e membro; o pastor, até pastor), só veem e editam usuários das próprias congregações e não mudam o próprio perfil nem as próprias congregações. Tentativa negada fica na Auditoria geral. "Novo usuário" começa como Membro.
+- **Hierarquia:** só o administrador vê, edita, exclui ou manda link de senha para outro administrador, e só ele dá esse perfil. Os demais só dão perfis até o próprio (o secretário cria secretário e membro; o pastor, até pastor), só veem e editam usuários das próprias congregações e não mudam o próprio perfil nem as próprias congregações. Tentativa negada fica na Auditoria geral. "Novo usuário" começa como Membro.
 
 - **E-mail:** usado em "Esqueci minha senha" e nos avisos da conta. Não pode se repetir entre usuários.
 - **Acesso seguro sem senha definida pela secretaria:** a secretaria não digita senha para outro usuário. Com o envio de e-mails ligado, o sistema envia um link (válido por 48 horas) para o usuário definir a própria senha; para quem não tem e-mail, gera uma **senha provisória** exibida uma única vez, com troca obrigatória no primeiro acesso. Na edição, "Enviar link de nova senha" reenvia o link.
@@ -544,13 +563,19 @@ Somente o administrador acessa (**Administração > Servidor de e-mail**). A tel
 
 Matriz de permissões granulares por perfil e módulo (visualizar, editar e emitir), com definição de **alcance de leitura por módulo** (coluna **Ver em**: próprias congregações ou todas) e permissões dedicadas para **Portaria**, **Liberar acesso** e **Dados sensíveis**. Na aba **Por usuário**, exceções individuais exigem **motivo obrigatório**, aceitam **prazo de validade** (*Vale até*) com expiração automática diária e exibem aviso das exceções afetadas caso o perfil do usuário seja alterado.
 
-![Controle de acesso](docs/telas/29-admin-controle-acesso.jpg)
+- **Grupos:** conjuntos de permissões editáveis, como Tesouraria, Secretaria e Mídia. Cada pessoa pode ter vários. Vale, nesta ordem: bloqueio individual, permissão individual, grupo e perfil.
+- **Membros:** mostra o que um Membro pode receber. Quem recebe um módulo, como o Backup, passa a vê-lo no menu depois de ativar a verificação em duas etapas, só com os dados da própria congregação, salvo se o administrador marcar todas. Usuários, dados sensíveis, atendimento pastoral e auditorias nunca entram.
+- **Bloqueio por padrão:** tela sem permissão definida fica fechada para todos, menos o administrador.
+
+| Por perfil | Grupos |
+|---|---|
+| ![Controle de acesso](docs/telas/29-admin-controle-acesso.jpg) | ![Grupos de permissões](docs/telas/29b-admin-grupos.jpg) |
 
 #### Log de emissões e auditorias
 
-Registro de cada documento emitido, das tentativas de login e das alterações críticas, com filtros e paginação direta no banco (Log de autenticação e Auditoria geral). A **Auditoria geral** inclui a aba **Permissões**, com histórico imutável (antes, depois e motivo) de toda alteração na matriz ou nas exceções individuais.
+Registro de cada documento emitido, das tentativas de login e das alterações críticas, com filtros e paginação direta no banco. Todas aceitam período **De/Até**, com atalhos (hoje, 7 dias, 30 dias, este mês, todo o período), os mesmos das listas de Cartas, Apresentações, Atendimento pastoral, Atualizações cadastrais, Pedidos (LGPD) e histórico de e-mails. A **Auditoria geral** inclui a aba **Permissões**, com histórico imutável (antes, depois e motivo) de toda alteração na matriz ou nas exceções individuais.
 
-Na **Auditoria de Autenticação** aparece a origem de cada IP (Brasil ou exterior) e os IPs com mais falhas. O login e as áreas restritas só aceitam acessos do Brasil; o site continua aberto a qualquer país. Um IP ou faixa pode ser **bloqueado** (ex.: quem tenta vários e-mails) ou **liberado** (ex.: membro viajando) na mesma tela.
+A **Auditoria de autenticação** tem três abas: Acessos, IPs com mais falhas e Controle de IP. Nela aparece a origem de cada IP (Brasil ou exterior) e os IPs com mais falhas. O login e as áreas restritas só aceitam acessos do Brasil; o site continua aberto a qualquer país. Um IP ou faixa pode ser **bloqueado** (ex.: quem tenta vários e-mails) ou **liberado** (ex.: membro viajando) na mesma tela.
 
 | Log de emissões | Autenticação | Auditoria geral |
 |---|---|---|
@@ -640,7 +665,7 @@ Os três primeiros têm uma chave **liga/desliga** e começam **desligados**.
 |---|---|
 | ![Modelos de e-mail](docs/telas/41-admin-modelos-email.jpg) | ![Edição de modelo](docs/telas/42-admin-modelo-edicao.jpg) |
 
-**Envios de e-mail.**
+**Envios de e-mail.** A tela tem três abas: Novo envio, Histórico e Parâmetros.
 
 - **Lançar:** um comunicado ou a divulgação de um evento (a lista de eventos tem o botão "Divulgar por e-mail").
 - **Para quem:** todos os membros, membros de uma congregação, usuários do sistema ou só você (teste).
@@ -670,7 +695,7 @@ Os três primeiros têm uma chave **liga/desliga** e começam **desligados**.
   - Na ativação aparecem 10 **códigos de recuperação**, uma única vez: cada um entra uma vez se a pessoa ficar sem o celular. Em Minha conta dá para gerar códigos novos ou desativar, informando um código.
   - Na tela do código: **Lembrar este dispositivo por 30 dias** (não pede o código nesse computador ou celular) e **Receber um código por e-mail** (vale 10 minutos).
   - Cinco códigos errados seguidos voltam para a senha. Trocar a senha faz todos os aparelhos lembrados pedirem o código de novo.
-  - **Obrigatória para administrador, pastor e secretário** a partir da data definida no servidor: até lá o painel mostra um aviso; depois, quem não ativou só volta a usar o painel depois de ativar. Recepção e membros podem ativar, sem obrigação.
+  - **Obrigatória para administrador, pastor e secretário** a partir da data definida no servidor: até lá o painel mostra um aviso; depois, quem não ativou só volta a usar o painel depois de ativar. Membros podem ativar, sem obrigação, a não ser que recebam um módulo do painel.
   - Quem perdeu o celular e os códigos: o administrador usa **Desativar 2 etapas** no cadastro do usuário (tela Usuários, coluna "2 etapas"), e a pessoa ativa de novo.
 
 | Minha conta | Ativar a verificação em duas etapas |
@@ -734,8 +759,8 @@ O site, o painel e o portal do membro funcionam no celular (e podem ser instalad
 | ![Site](docs/telas/celular/01-site-inicio.jpg) | ![Eventos no site](docs/telas/celular/06-site-eventos.jpg) | ![Calendário no site](docs/telas/celular/61-site-calendario.jpg) | ![Login](docs/telas/celular/08-login.jpg) |
 | **Início do painel** | **Menu do painel** | **Membros** | **Ficha do membro** |
 | ![Início do painel](docs/telas/celular/10-admin-painel.jpg) | ![Menu do painel](docs/telas/celular/10b-admin-menu.jpg) | ![Membros](docs/telas/celular/11-admin-membros.jpg) | ![Ficha do membro](docs/telas/celular/12-admin-membro-ficha.jpg) |
-| **Batismo e consagrações** | **Recepção: registrar visitante** | **Visitantes de hoje** | **Acompanhamento de visitantes** |
-| ![Batismo e consagrações](docs/telas/celular/13-admin-consagracoes.jpg) | ![Recepção: registrar visitante](docs/telas/celular/54-recepcao-visitantes.jpg) | ![Visitantes de hoje](docs/telas/celular/55-admin-visitantes-hoje.jpg) | ![Acompanhamento de visitantes](docs/telas/celular/56-admin-visitantes-acompanhamento.jpg) |
+| **Batismo e consagrações** | **Portaria: registrar visitante** | **Visitantes de hoje** | **Acompanhamento de visitantes** |
+| ![Batismo e consagrações](docs/telas/celular/13-admin-consagracoes.jpg) | ![Portaria: registrar visitante](docs/telas/celular/54-recepcao-visitantes.jpg) | ![Visitantes de hoje](docs/telas/celular/55-admin-visitantes-hoje.jpg) | ![Acompanhamento de visitantes](docs/telas/celular/56-admin-visitantes-acompanhamento.jpg) |
 | **Calendário do Ministério** | **Programação da semana** | **EBD (Painel)** | **Chamada da EBD** |
 | ![Calendário do Ministério](docs/telas/celular/63-admin-calendario.jpg) | ![Programação da semana](docs/telas/celular/69-admin-programacao-montagem.jpg) | ![EBD no celular](docs/telas/celular/73-admin-ebd.jpg) | ![Chamada da EBD no celular](docs/telas/celular/75-membro-ebd-chamada.jpg) |
 | **Departamentos** | **Cantina e Caixa** | **Missão e Cestas** | **Tesouraria / Financeiro** |
@@ -755,11 +780,10 @@ O site, o painel e o portal do membro funcionam no celular (e podem ser instalad
 
 | Perfil | Acesso |
 |---|---|
-| **Administrador** | Todo o painel. Somente ele acessa controle de acesso, auditorias e modelos de documento. |
+| **Administrador** | Todo o painel. Somente ele acessa o controle de acesso e os modelos de documento, e só ele pode liberar as auditorias, para consulta, a pastor e secretário. |
 | **Pastor** | Painel conforme a matriz de **Controle de Acesso**. |
 | **Secretário** | Painel conforme a matriz de **Controle de Acesso**. |
-| **Recepção** | Portaria: acesso à página **Registrar visitante**, da própria congregação. O acesso vem da permissão própria de **Portaria** (concedível também a um Membro como exceção individual na própria congregação). |
-| **Membro** | Portal do membro (incluindo **Meu departamento** para líderes e vice-líderes ativos e chamadas da EBD para professores), além de exceções individuais concedíveis como a Portaria. |
+| **Membro** | Portal do membro (incluindo **Meu departamento** para líderes e vice-líderes ativos e chamadas da EBD para professores), além do que receber por grupo ou permissão individual, como a **Portaria** (página **Registrar visitante**, da própria congregação) e a cantina do departamento que opera. |
 
 Qualquer perfil vinculado a um cadastro de membro também tem o portal do membro para os próprios dados (seção **Minha área**).
 
