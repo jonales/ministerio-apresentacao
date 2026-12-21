@@ -227,7 +227,7 @@ Registro simples de quem visita a igreja, para apresentar no culto e, mais adian
   - **Acompanhar** abre a situação (A contatar, Contatado, Visita marcada, Visitado, Não quer contato, Tornou-se membro), o responsável, o dia e a hora da visita marcada e uma anotação. Cada mudança fica no histórico do visitante, com quem fez e quando, junto com as visitas dele.
   - "Não quer contato" retira a autorização; ela volta se o visitante disser "sim" de novo na recepção.
   - **Cadastrar como membro** abre a ficha nova com o nome, o celular e a congregação do visitante.
-- **Relatório de visitantes:** menu **Pessoas › Relatório de visitantes** (também pelo atalho em **Relatórios**).
+- **Relatório de visitantes:** menu **Documentos e Relatórios › Relatório de visitantes** (também pelo atalho em **Relatórios**).
   - Período (com os atalhos "Últimos 7 dias", "Este mês" e "Mês passado"), congregação e culto.
   - Números: visitas, pessoas, primeira vez, retornos, quantos aceitaram contato e quantos foram visitados ou viraram membros.
   - Totais por culto (dia, culto, visitantes, primeira vez) e cada registro, com hora, quem convidou e quem registrou: serve de registro de quem entrou na igreja.
