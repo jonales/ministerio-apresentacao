@@ -165,7 +165,7 @@ Tela: `/admin/pastores.xhtml`
 
 ## 17. Criar usuário
 
-> Em Usuários, Novo Usuário: login, perfil e congregações. O perfil define o que a pessoa vê; ninguém dá um perfil acima do próprio. A senha pode ficar em branco: o sistema manda um link por e-mail.
+> Em Usuários, Novo usuário: login, perfil e congregações. O perfil define o que a pessoa vê; ninguém dá um perfil acima do próprio. A senha pode ficar em branco: o sistema manda um link por e-mail.
 
 | Computador | Celular |
 |---|---|

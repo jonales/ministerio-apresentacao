@@ -56,7 +56,7 @@ Clique ou passe o mouse sobre a foto para ler a biografia de cada pastor. Os pas
 
 ### Pastores nas Congregações
 
-Carrossel com os pastores ativos. O botão "Ver Biografia" abre a biografia com as redes sociais.
+Carrossel com os pastores ativos. O botão "Ver biografia" abre a biografia com as redes sociais.
 
 ![Pastores nas congregações](docs/telas/04-site-pastores-congregacoes.jpg)
 
@@ -144,7 +144,7 @@ Substitui as duas artes feitas à mão (escala de consagração e programação 
 - **Modo leitura:** a semana em letra grande, para ler no culto de domingo.
 - **Site público:** a janela "Nossos Cultos" mostra a semana publicada em curso, só com dia, hora e nome do culto (e quem prega, se já estiver em Pastores). Sem semana publicada, continua a agenda fixa. A escala de consagração e os demais nomes só aparecem depois do login, para os membros da congregação.
 - **Portaria:** o registro de visitantes sugere os cultos do dia da semana publicada.
-- **Calendário:** o que foi marcado **Aparecer no site** entra no calendário, sem as pessoas. O que veio do próprio Calendário ("Importar do Calendário") não aparece duas vezes.
+- **Calendário:** o que foi marcado **Aparecer no site** entra no calendário, sem as pessoas. O que veio do próprio Calendário ("Importar do calendário") não aparece duas vezes.
 - **Imagens para o WhatsApp:** depois de publicar, os botões **Imagem da programação** e **Imagem da consagração** geram uma imagem pronta (900 × 1600), no lugar das artes feitas à mão. A letra diminui para caber em semanas cheias.
 - **Minhas escalas:** no portal, cada pessoa vê o que tem de hoje em diante nas semanas publicadas, com um card no início.
 - **Lembrete por e-mail:** na véspera, a partir das 18h, cada pessoa recebe o que tem no dia seguinte. Fica desligado até ser ligado em **Comunicação › Modelos de e-mail** (modelo **Lembrete de escala**) e segue a escolha de receber e-mails do membro.
